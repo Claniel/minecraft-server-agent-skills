@@ -119,9 +119,10 @@ and home routers: [references/firewall.md](references/firewall.md).
 
 In `server.properties` after the first start:
 
-* `white-list`: on a fresh 26.x server this was `true` in our test, so only
-  whitelisted players can join. Use `whitelist add <name>` in the console, or
-  set it to `false` for a public server.
+* `white-list`: a fresh Paper 26.3 server starts with `white-list=true`, so
+  only whitelisted players can join; Paper 1.21.11 starts with `false`. Use
+  `whitelist add <name>` in the console, or set it to `false` for a public
+  server.
 * `online-mode=true` unless the server sits behind a proxy.
 * `view-distance=10` and `simulation-distance` 6 to 10. See `server-lag-fix`.
 * `motd`, `max-players`, `difficulty`, `server-port`.
