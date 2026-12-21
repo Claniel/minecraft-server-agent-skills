@@ -42,22 +42,22 @@ Details:
 	Microarchitecture: unknown
 	Frequency (GHz): -0.00
 	Number of physical packages: 1
-	Number of physical CPUs: 16
-	Number of logical CPUs: 32
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
 	Graphics card #0 name: unknown
 	Graphics card #0 vendor: unknown
 	Graphics card #0 VRAM (MiB): 0.00
 	Graphics card #0 deviceId: unknown
 	Graphics card #0 versionInfo: unknown
-	Virtual memory max (MiB): 68319.97
-	Virtual memory used (MiB): 74503.97
-	Swap memory total (MiB): 4091.00
-	Swap memory used (MiB): 4088.69
+	Virtual memory max (MiB): 24576.00
+	Virtual memory used (MiB): 9216.00
+	Swap memory total (MiB): 2048.00
+	Swap memory used (MiB): 0.00
 	Space in storage for jna.tmpdir (MiB): <path not set>
 	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
 	Space in storage for io.netty.native.workdir (MiB): <path not set>
-	Space in storage for java.io.tmpdir (MiB): available: 356193.63, total: 1796155.25
-	Space in storage for workdir (MiB): available: 356193.63, total: 1796155.25
+	Space in storage for java.io.tmpdir (MiB): available: 81920.00, total: 204800.00
+	Space in storage for workdir (MiB): available: 81920.00, total: 204800.00
 	Operating System Version: GNU/Linux Debian 13 build 6.8.0-generic
 	Process Elevated: true
 	Process Loads: Uptime: 9s, user: 14s (159.30%), kernel: 1s (10.17%), total: 15s (169.47%)
