@@ -1,2 +1,3 @@
+plugins	Task #[0-9]+ for BrokenDemo v1.0.0 generated an exception
 boom	Unhandled exception executing command 'boom'
-freeze 13	has not responded for 10 seconds
+freeze 13	unfrozen
