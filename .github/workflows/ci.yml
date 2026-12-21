@@ -18,11 +18,15 @@ concurrency:
 jobs:
   lint-and-unit:
     name: Lint skills and unit tests (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.13"]
+        include:
+          - python: "3.9"         # oldest supported; not built for Ubuntu 26.04
+            os: ubuntu-24.04
+          - python: "3.13"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -200,7 +204,8 @@ jobs:
         run: |
           bash tests/broken-plugins/build.sh srv broken
           mkdir -p srv/plugins && cp broken/*.jar srv/plugins/
-          bash tests/smoke/server_smoke.sh srv tests/smoke/checks-broken.txt 300
+          bash tests/smoke/server_smoke.sh srv tests/smoke/checks-broken.txt 300 || { cat srv/console.out; exit 1; }
+          grep -q 'has not responded for 10 seconds' srv/logs/latest.log
           python skills/crash-log-doctor/scripts/log_doctor.py srv --json > doctor.json || true
           python skills/crash-log-doctor/scripts/log_doctor.py srv || true
           python - <<'EOF'
