@@ -6,6 +6,11 @@ after. "Gameplay" marks changes players can notice.
 
 Paper's own docs for every option: https://docs.papermc.io/paper/reference/configuration/
 
+Measured effect of these settings on real servers (MSPT, with run to run noise),
+plus the same advice as JSON:
+https://claniel.github.io/minecraft-server-optimization/benchmarks/ and
+https://claniel.github.io/minecraft-server-optimization/data/recommendations.json
+
 ## server.properties
 
 | Key | Default | Suggested | Notes |

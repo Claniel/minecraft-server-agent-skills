@@ -205,6 +205,17 @@ Most server advice applies to Spigot and Purpur too. The crash doctor reads
 Fabric and NeoForge crash reports and mod loading errors. Plugin development
 targets Paper.
 
+## Related projects
+
+- [Minecraft Server Optimization Guide, measured](https://github.com/Claniel/minecraft-server-optimization):
+  the Paper, Purpur, Spigot and Leaf settings that the lag fix skill suggests,
+  measured on real servers with simulated players where CI can measure them, plus a
+  [config helper](https://claniel.github.io/minecraft-server-optimization/config-helper/)
+  and a [JVM flags calculator](https://claniel.github.io/minecraft-server-optimization/jvm-flags/).
+  Its [recommendations.json](https://github.com/Claniel/minecraft-server-optimization/blob/main/data/recommendations.json)
+  and [plugin-profiles.json](https://github.com/Claniel/minecraft-server-optimization/blob/main/data/plugin-profiles.json)
+  are machine readable for tools and agents.
+
 ## Contributing
 
 Corrections and new skills are welcome, especially with a link to official
