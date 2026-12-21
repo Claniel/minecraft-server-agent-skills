@@ -1,0 +1,3 @@
+_version: 31
+collisions:
+  max-entity-collisions: 32

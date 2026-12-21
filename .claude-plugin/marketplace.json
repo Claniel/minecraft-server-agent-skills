@@ -1,0 +1,23 @@
+{
+  "name": "minecraft-server-agent-skills",
+  "owner": {
+    "name": "Claniel",
+    "url": "https://github.com/Claniel"
+  },
+  "metadata": {
+    "description": "Minecraft server skills for Claude Code: Paper setup, lag, crashes, plugins, data packs, Velocity, LuckPerms, backups.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "minecraft-server",
+      "source": "./",
+      "description": "Eight tested Agent Skills for running Minecraft Java servers (Paper, Purpur, Folia, Velocity) and building Paper plugins and data packs.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": ["minecraft", "paper", "velocity", "luckperms", "datapack", "spark"],
+      "homepage": "https://claniel.github.io/minecraft-server-agent-skills/",
+      "license": "MIT"
+    }
+  ]
+}

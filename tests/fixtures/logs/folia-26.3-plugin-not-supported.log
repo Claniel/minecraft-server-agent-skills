@@ -1,0 +1,221 @@
+[19:01:21] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 6.8.0-generic (amd64)
+[19:01:21] [ServerMain/INFO]: [bootstrap] Loading Folia 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) for Minecraft 26.3
+[19:01:21] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[19:01:22] [ServerMain/ERROR]: [DirectoryProviderSource] Error loading plugin: Could not load plugin 'BrokenDemo v1.0.0' as it is not marked as supporting Folia!
+java.lang.RuntimeException: Could not load plugin 'BrokenDemo v1.0.0' as it is not marked as supporting Folia!
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.build(SpigotPluginProviderFactory.java:31) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.build(SpigotPluginProviderFactory.java:25) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.provider.type.PluginFileType.register(PluginFileType.java:72) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.provider.source.FileProviderSource.registerProviders(FileProviderSource.java:84) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:58) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:17) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.util.EntrypointUtil.registerProvidersFromSource(EntrypointUtil.java:15) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.plugin.PluginInitializerManager.load(PluginInitializerManager.java:104) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at net.minecraft.server.Main.main(Main.java:113) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:25) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at org.bukkit.craftbukkit.Main.main(Main.java:209) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[19:01:22] [ServerMain/INFO]: [PluginInitializerManager] Initialized 2 plugins
+[19:01:22] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - ExamplePlugin (1.0.0), FoliaCheck (1.0.0)
+[19:01:25] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[19:01:25] [ServerMain/INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[19:01:26] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 642.0ms
+[19:01:28] [Worker-Main-1/INFO]: Loaded 1866 advancements
+[19:01:28] [ServerMain/ERROR]: Failed to load function example:tick
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$1(SimpleReloadInstance.java:68) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:86) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:91) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[19:01:28] [ServerMain/ERROR]: Failed to load function example:load
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$1(SimpleReloadInstance.java:68) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 2: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:86) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:91) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[19:01:28] [ServerMain/ERROR]: Failed to load function example:every_minute
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$1(SimpleReloadInstance.java:68) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:86) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:91) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[19:01:28] [ServerMain/ERROR]: Failed to load function example:selftest
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 5: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$1(SimpleReloadInstance.java:68) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 5: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:86) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:91) ~[folia-26.3.jar:26.3-31-78a3f62]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[19:01:28] [ServerMain/ERROR]: Couldn't load tag minecraft:tick as it is missing following references: example:tick (from file/example-pack)
+[19:01:28] [ServerMain/ERROR]: Couldn't load tag minecraft:load as it is missing following references: example:load (from file/example-pack)
+[19:01:28] [Server thread/INFO]: Starting minecraft server version 26.3
+[19:01:28] [Server thread/WARN]: ****************************
+[19:01:28] [Server thread/WARN]: YOU ARE RUNNING THIS SERVER AS AN ADMINISTRATIVE OR ROOT USER. THIS IS NOT ADVISED.
+[19:01:28] [Server thread/WARN]: YOU ARE OPENING YOURSELF UP TO POTENTIAL RISKS WHEN DOING THIS.
+[19:01:28] [Server thread/WARN]: FOR MORE INFORMATION, SEE https://madelinemiller.dev/blog/root-minecraft-server/
+[19:01:28] [Server thread/WARN]: ****************************
+[19:01:28] [Server thread/INFO]: Loading properties
+[19:01:28] [Server thread/INFO]: This server is running Folia version 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) (Implementing API version 26.3.build.31-stable)
+[19:01:28] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[19:01:28] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[19:01:28] [Server thread/INFO]: Using 4 threads for Netty based IO
+[19:01:28] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[19:01:29] [Server thread/INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 1 target thread(s)
+[19:01:29] [Paper FMA initialiser/INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+[19:01:29] [Server thread/INFO]: Default game type: SURVIVAL
+[19:01:29] [Server thread/INFO]: Generating keypair
+[19:01:29] [Server thread/INFO]: Starting Minecraft server on *:25565
+[19:01:29] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[19:01:29] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[19:01:29] [Server thread/INFO]: [ExamplePlugin] Loading server plugin ExamplePlugin v1.0.0
+[19:01:29] [Server thread/INFO]: [FoliaCheck] Loading server plugin FoliaCheck v1.0.0
+[19:01:29] [Server thread/INFO]: Preparing level "world"
+[19:01:29] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[19:01:29] [Server thread/INFO]: Prepared spawn area in 0 ms
+[19:01:29] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[19:01:29] [Server thread/INFO]: Prepared spawn area in 0 ms
+[19:01:29] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[19:01:29] [Server thread/INFO]: Prepared spawn area in 0 ms
+[19:01:29] [Server thread/INFO]: Done preparing level "world" (0.328s)
+[19:01:29] [Server thread/INFO]: [ExamplePlugin] Enabling ExamplePlugin v1.0.0
+[19:01:29] [Server thread/INFO]: [ExamplePlugin] ExamplePlugin enabled
+[19:01:29] [Server thread/INFO]: [FoliaCheck] Enabling FoliaCheck v1.0.0
+[19:01:29] [Server thread/INFO]: [FoliaCheck] BukkitScheduler threw java.lang.UnsupportedOperationException
+[19:01:29] [Server thread/INFO]: [spark] The spark plugin has been preferred but was not loaded. The bundled spark profiler will enabled instead.
+[19:01:29] [Server thread/INFO]: [spark] The spark profiler will not be enabled because it is currently disabled in the configuration.
+[19:01:29] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:01:29] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:01:29] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:01:31] [Server thread/INFO]: Done (10.581s)! For help, type "help"
+[19:01:31] [Folia Region Scheduler Thread #0/INFO]: [FoliaCheck] GlobalRegionScheduler task ran
+[19:01:32] [Folia Region Scheduler Thread #0/INFO]: Checking version, please wait...
+[19:01:37] [ForkJoinPool.commonPool-worker-1/INFO]: This server is running Folia version 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) (Implementing API version 26.3.build.31-stable)
+You are running the latest version
+[19:01:38] [Folia Region Scheduler Thread #0/INFO]: ℹ Server Plugins (2):
+[19:01:38] [Folia Region Scheduler Thread #0/INFO]: Bukkit Plugins:
+[19:01:38] [Folia Region Scheduler Thread #0/INFO]:  - ExamplePlugin, FoliaCheck
+[19:01:39] [Folia Region Scheduler Thread #0/INFO]: Hello, CONSOLE!
+[19:01:40] [Folia Region Scheduler Thread #0/INFO]: ExamplePlugin config reloaded.
+[19:01:41] [Folia Region Scheduler Thread #0/INFO]: Server Health Report
+ - Online Players: 0
+ - Total regions: 1
+ - Utilisation: 5.9% / 100.0%
+ - Load rate: 1.67, Gen rate: 0.00
+ - Lowest Region TPS: 19.17
+ - Median Region TPS: 19.17
+ - Highest Region TPS: 19.17
+Highest 3 utilisation regions
+ - Region around block [w:'world',7,80,7]:
+    4.9% util at 4.01 MSPT at 19.17 TPS
+    Chunks: 25 Players: 0 Entities: 4
+[19:01:42] [Folia Region Scheduler Thread #0/INFO]: System chat: Unknown or incomplete command. See below for error
+save-all<--[HERE]
+[19:01:43] [Folia Region Scheduler Thread #0/INFO]: System chat: Automatic saving is now disabled
+[19:01:44] [Folia Region Scheduler Thread #0/INFO]: System chat: Automatic saving is now enabled
+[19:01:45] [Folia Region Scheduler Thread #0/INFO]: System chat: Stopping the server
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Awaiting scheduler termination for 60s...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Scheduler halted
+[19:01:45] [Region shutdown thread/INFO]: Stopping server
+[19:01:45] [Region shutdown thread/INFO]: [FoliaCheck] Disabling FoliaCheck v1.0.0
+[19:01:45] [Region shutdown thread/INFO]: [ExamplePlugin] Disabling ExamplePlugin v1.0.0
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Halting chunk systems...
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Halted chunk systems
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Finishing pending teleports...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Finished pending teleports
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving all worlds
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:overworld'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Closing player inventories...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Closed player inventories
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving chunks...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving chunks around region around chunk [0, 0] in world 'world'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Saved 25 block chunks, 25 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.11s
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+[19:01:45] [Region shutdown thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved chunks
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving level data...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved level data
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:overworld'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:the_nether'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Closing player inventories...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Closed player inventories
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving chunks...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved chunks
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving level data...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved level data
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:the_nether'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:the_end'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Closing player inventories...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Closed player inventories
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving chunks...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved chunks
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving level data...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved level data
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:the_end'
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved all worlds
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving global world data...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved global world data.
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saving all player data...
+[19:01:45] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved all player data
+[19:01:45] [Region shutdown thread/INFO]: Waiting for all RegionFile I/O tasks to complete...
+[19:01:45] [Region shutdown thread/INFO]: All RegionFile I/O tasks to complete
+[19:01:45] [Region shutdown thread/INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[19:01:45] [Region shutdown thread/INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

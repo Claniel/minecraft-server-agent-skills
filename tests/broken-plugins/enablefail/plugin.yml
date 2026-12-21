@@ -1,0 +1,4 @@
+name: EnableFail
+version: 2.3.1
+main: demo.enablefail.EnableFail
+api-version: '1.21'

@@ -1,0 +1,2 @@
+boom	Unhandled exception executing command 'boom'
+freeze 13	has not responded for 10 seconds

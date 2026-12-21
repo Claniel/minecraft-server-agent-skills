@@ -1,0 +1,13 @@
+{
+  "name": "minecraft-server",
+  "version": "1.0.0",
+  "description": "Agent Skills for Minecraft server owners and plugin developers: Paper and Purpur setup, lag fixing with spark, crash log analysis, Paper plugin and data pack development, Velocity proxies, LuckPerms and world backups.",
+  "author": {
+    "name": "Claniel",
+    "url": "https://github.com/Claniel"
+  },
+  "homepage": "https://claniel.github.io/minecraft-server-agent-skills/",
+  "repository": "https://github.com/Claniel/minecraft-server-agent-skills",
+  "license": "MIT",
+  "keywords": ["minecraft", "minecraft-server", "papermc", "paper", "purpur", "folia", "velocity", "spigot", "bukkit", "luckperms", "datapack", "spark", "agent-skills"]
+}

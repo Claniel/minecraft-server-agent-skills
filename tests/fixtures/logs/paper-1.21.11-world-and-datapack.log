@@ -1,0 +1,12 @@
+[07:02:11] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@4c1d2b7 (2026-12-12T20:11:04Z) for Minecraft 1.21.11
+[07:02:15] [ServerMain/INFO]: Found new data pack file/better-loot.zip, loading it automatically
+[07:02:15] [ServerMain/ERROR]: Couldn't load tag better_loot:rare_items as it is missing following references: minecraft:copper_sword_upgrade (from file/better-loot.zip)
+[07:02:16] [ServerMain/ERROR]: Failed to load function better_loot:give
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 3: Unknown or incomplete command. See below for error at position 0: <--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:315) ~[?:?]
+[07:02:19] [Server thread/INFO]: Preparing level "world"
+[07:02:21] [Server-Worker-3/ERROR]: Failed to read chunk [12, -40]
+java.io.EOFException: Unexpected end of ZLIB input stream
+	at java.base/java.util.zip.InflaterInputStream.fill(InflaterInputStream.java:244) ~[?:?]
+	at net.minecraft.nbt.NbtIo.read(NbtIo.java:166) ~[paper-1.21.11.jar:1.21.11-133-4c1d2b7]
+[07:02:25] [Server thread/INFO]: Done (13.902s)! For help, type "help"

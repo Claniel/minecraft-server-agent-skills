@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1011" height="476" viewBox="0 0 1011 476" role="img" aria-label="Terminal output of the crash log doctor naming the plugins that broke a Paper 26.3 server">
+<title>crash-log-doctor on a real Paper 26.3 log</title>
+<rect width="1011" height="476" rx="10" fill="#0d1117"/>
+<rect width="1011" height="36" rx="10" fill="#161b22"/><rect y="26" width="1011" height="10" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="505.5" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">crash-log-doctor: which plugin broke my server?</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13">
+<text x="24.0" y="56" fill="#7ee787">$ python3 log_doctor.py logs/latest.log</text>
+<text x="24.0" y="76" fill="#c9d1d9">Log doctor: logs/latest.log</text>
+<text x="24.0" y="96" fill="#c9d1d9">Server: Paper 26.3-277-ver/26.3@1f0289c (Minecraft 26.3), Java 25</text>
+<text x="24.0" y="116" fill="#c9d1d9">Plugins loaded: 2 (BrokenDemo 1.0.0, EnableFail 2.3.1)</text>
+<text x="24.0" y="156" fill="#ff7b72" font-weight="bold">3. [ERROR] NeedsVault needs Vault, which is not installed</text>
+<text x="47.5" y="176" fill="#e3b341">Culprit: NeedsVault</text>
+<text x="47.5" y="196" fill="#a5d6ff">- Install Vault (a version for your server) into plugins/ and restart.</text>
+<text x="24.0" y="236" fill="#ff7b72" font-weight="bold">7. [ERROR] EnableFail 2.3.1 failed to enable: java.lang.IllegalArgumentException: database.host is not set in config.yml</text>
+<text x="47.5" y="256" fill="#e3b341">Culprit: EnableFail</text>
+<text x="47.5" y="276" fill="#a5d6ff">- Read the message above and check plugins/EnableFail/config.yml.</text>
+<text x="24.0" y="316" fill="#ff7b72" font-weight="bold">10. [ERROR] Server froze for 10 s, stuck in BrokenDemo.jar</text>
+<text x="47.5" y="336" fill="#e3b341">Culprit: BrokenDemo.jar</text>
+<text x="47.5" y="356" fill="#a5d6ff">- Stuck frame: BrokenDemo.jar//demo.broken.BrokenDemo.onCommand(BrokenDemo.java:26)</text>
+<text x="47.5" y="396" fill="#8b949e">... 11 findings in total</text>
+<text x="24.0" y="436" fill="#ffffff" font-weight="bold">Start with #1: A plugin has a broken plugin.yml (YAML error at line 4, column 11)</text>
+</g></svg>

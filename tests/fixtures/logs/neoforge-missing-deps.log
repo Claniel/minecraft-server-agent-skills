@@ -1,0 +1,4 @@
+[20Dec2026 18:22:04.311] [main/INFO] [net.neoforged.fml.loading.FMLLoader/CORE]: Loading NeoForge 26.3.12 for Minecraft 26.3
+[20Dec2026 18:22:06.870] [main/ERROR] [net.neoforged.fml.loading.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:
+	Mod ID: 'geckolib', Requested by: 'cutecreatures', Expected range: '[5.0,)', Actual version: '[MISSING]'
+	Mod ID: 'architectury', Requested by: 'cutecreatures', Expected range: '[16.0,)', Actual version: '[MISSING]'

@@ -1,0 +1,8 @@
+version	This server is running Folia version
+plugins	ExamplePlugin
+example hello	Hello, .+!
+example reload	ExamplePlugin config reloaded
+tps	Lowest Region TPS
+save-all	Unknown or incomplete command
+save-off	Automatic saving is now disabled
+save-on	Automatic saving is now enabled

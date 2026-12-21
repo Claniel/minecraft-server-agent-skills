@@ -1,0 +1,276 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly: catches new Paper, Velocity and LuckPerms releases
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-unit:
+    name: Lint skills and unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lint every SKILL.md (frontmatter, limits, links, dashes, manifests)
+        run: python tools/lint_skills.py
+      - name: Unit tests (standard library only)
+        run: python -m unittest discover -s tests/unit -v
+      - name: Unit tests again with PyYAML installed (YAML parser parity)
+        run: |
+          pip install pyyaml
+          python -m unittest discover -s tests/unit
+      - name: Shell scripts parse
+        run: for f in $(git ls-files '*.sh'); do bash -n "$f"; done
+      - name: Data pack linter on the example pack
+        run: python skills/datapack-dev/scripts/check_datapack.py skills/datapack-dev/assets/example-pack
+
+  install:
+    name: Install with Claude Code, skills CLI and Gemini CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Claude Code plugin marketplace
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          export HOME="$RUNNER_TEMP/claude-home" && mkdir -p "$HOME"
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          claude plugin install minecraft-server@minecraft-server-agent-skills
+          claude plugin list | tee plugins.txt
+          grep -q "minecraft-server@minecraft-server-agent-skills" plugins.txt
+          test "$(find "$HOME/.claude/plugins/cache/minecraft-server-agent-skills" -name SKILL.md | wc -l)" -eq 8
+      - name: skills CLI (Codex, Cursor, Gemini CLI, Antigravity CLI, Claude Code)
+        run: |
+          mkdir -p "$RUNNER_TEMP/project" && cd "$RUNNER_TEMP/project"
+          npx -y skills add "$GITHUB_WORKSPACE" --list | tee list.txt
+          for s in $(ls "$GITHUB_WORKSPACE/skills"); do grep -q "$s" list.txt; done
+          npx -y skills add "$GITHUB_WORKSPACE" --skill '*' -a codex cursor gemini-cli antigravity-cli claude-code -y
+          ls .agents/skills .claude/skills
+          test "$(ls .agents/skills/*/SKILL.md | wc -l)" -eq 8
+          test "$(ls .claude/skills/*/SKILL.md | wc -l)" -eq 8
+      - name: Gemini CLI skills install
+        run: |
+          export HOME="$RUNNER_TEMP/gemini-home" && mkdir -p "$HOME"
+          npx -y @google/gemini-cli skills install "$GITHUB_WORKSPACE" --path skills --consent
+          npx -y @google/gemini-cli skills list | tee gemini.txt
+          grep -q "server-lag-fix" gemini.txt
+
+  plugin-template:
+    name: Build the Paper plugin template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - name: Build against the newest Paper API (26.3, Java 25)
+        working-directory: skills/paper-plugin-dev/assets/plugin-template
+        run: ./gradlew --no-daemon build && mkdir -p "$RUNNER_TEMP/plugin-26" && cp build/libs/*.jar "$RUNNER_TEMP/plugin-26/"
+      - name: Build against Paper API 1.21.11 (Java 21)
+        working-directory: skills/paper-plugin-dev/assets/plugin-template
+        run: |
+          ./gradlew --no-daemon clean build -PpaperApi=1.21.11-R0.1-SNAPSHOT -PjavaVersion=21 -PapiVersion=1.21.11
+          mkdir -p "$RUNNER_TEMP/plugin-1.21.11" && cp build/libs/*.jar "$RUNNER_TEMP/plugin-1.21.11/"
+      - name: Build with paperweight-userdev instead of paper-api
+        working-directory: skills/paper-plugin-dev/assets/plugin-template
+        run: |
+          sed -i 's|    java$|    java\n    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"|' build.gradle.kts
+          sed -i 's|    compileOnly("io.papermc.paper:paper-api:$paperApi")|    paperweight.paperDevBundle(paperApi)|' build.gradle.kts
+          grep -n "paperweight" build.gradle.kts
+          ./gradlew --no-daemon clean build
+          git restore build.gradle.kts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plugin-26
+          path: ${{ runner.temp }}/plugin-26/*.jar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plugin-1.21.11
+          path: ${{ runner.temp }}/plugin-1.21.11/*.jar
+
+  server:
+    name: Real server ${{ matrix.name }}
+    needs: plugin-template
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Paper latest stable
+            project: paper
+            version: latest-stable
+            java: "25"
+            plugin: plugin-26
+            checks: tests/smoke/checks-paper.txt
+            broken: true
+          - name: Paper 1.21.11
+            project: paper
+            version: "1.21.11"
+            java: "21"
+            plugin: plugin-1.21.11
+            checks: tests/smoke/checks-paper.txt
+            broken: false
+          - name: Folia latest stable
+            project: folia
+            version: latest-stable
+            java: "25"
+            plugin: plugin-26
+            checks: tests/smoke/checks-folia.txt
+            broken: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.plugin }}
+          path: plugin
+      - name: Download the server with the setup skill
+        run: |
+          python skills/paper-server-setup/scripts/download_server.py --project ${{ matrix.project }} --version ${{ matrix.version }} --dest srv
+          cat srv/server-meta.json
+          cp skills/paper-server-setup/scripts/start.sh srv/
+          mkdir -p srv/plugins srv/world/datapacks
+          cp plugin/*.jar srv/plugins/
+          cp -r skills/datapack-dev/assets/example-pack srv/world/datapacks/
+      - name: Start headless, run console commands, stop cleanly
+        env:
+          ACCEPT_EULA: "true"   # test server only
+          MEMORY: 2G
+        run: bash tests/smoke/server_smoke.sh srv ${{ matrix.checks }} 300
+      - name: Console output
+        if: always()
+        run: cat srv/console.out || true
+      - name: Facts about this version
+        run: |
+          grep -E '^(white-list|online-mode|pause-when-empty-seconds|view-distance|simulation-distance)=' srv/server.properties
+          ls srv
+          ls srv/world
+          find srv -maxdepth 4 -name 'region' -type d
+      - name: Lag doctor on the fresh configs, and YAML parser parity
+        run: |
+          python skills/server-lag-fix/scripts/lag_doctor.py srv
+          pip install pyyaml
+          python - <<'EOF'
+          import glob, sys, yaml
+          sys.path.insert(0, "skills/server-lag-fix/scripts")
+          import lag_doctor
+          files = ["srv/bukkit.yml", "srv/spigot.yml"] + glob.glob("srv/config/*.yml") + glob.glob("srv/**/paper-world.yml", recursive=True)
+          for f in files:
+              text = open(f, encoding="utf-8").read()
+              assert lag_doctor.mini_yaml(text) == (yaml.safe_load(text) or {}), f
+              print("same as PyYAML:", f)
+          EOF
+      - name: Live backup over RCON, then restore and start again
+        if: matrix.project == 'paper'
+        run: bash tests/smoke/backup_test.sh srv
+      - name: Broken plugins, then the log doctor must name each culprit
+        if: matrix.broken
+        env:
+          MEMORY: 2G
+        run: |
+          bash tests/broken-plugins/build.sh srv broken
+          mkdir -p srv/plugins && cp broken/*.jar srv/plugins/
+          bash tests/smoke/server_smoke.sh srv tests/smoke/checks-broken.txt 300
+          python skills/crash-log-doctor/scripts/log_doctor.py srv --json > doctor.json || true
+          python skills/crash-log-doctor/scripts/log_doctor.py srv || true
+          python - <<'EOF'
+          import json
+          found = {(f["id"], f["culprit"]) for f in json.load(open("doctor.json"))["findings"]}
+          expected = {("dependency", "NeedsVault"), ("api-version", "FutureApi-1.0.jar"),
+                      ("plugin-java", "FromTheFuture-1.0.jar"), ("enable", "EnableFail"),
+                      ("command", "BrokenDemo"), ("task", "BrokenDemo"), ("watchdog", "BrokenDemo.jar"),
+                      ("duplicate", "NoMainClass")}
+          missing = expected - found
+          assert not missing, f"log doctor missed {missing}; found {sorted(found)}"
+          print("log doctor found every planted problem")
+          EOF
+      - name: Folia rejects old schedulers and unmarked plugins
+        if: matrix.project == 'folia'
+        env:
+          MEMORY: 2G
+        run: |
+          bash tests/broken-plugins/build.sh srv broken
+          cp broken/FoliaCheck.jar broken/BrokenDemo.jar srv/plugins/
+          bash tests/smoke/server_smoke.sh srv tests/smoke/checks-folia.txt 300
+          grep -E 'FoliaCheck|BrokenDemo' srv/console.out | head -n 20
+          grep -q 'BukkitScheduler threw java.lang.UnsupportedOperationException' srv/console.out
+          grep -q 'GlobalRegionScheduler task ran' srv/console.out
+          grep -q "Could not load plugin 'BrokenDemo v1.0.0' as it is not marked as supporting Folia" srv/console.out
+          python skills/crash-log-doctor/scripts/log_doctor.py srv --json > doctor.json || true
+          python -c 'import json; f = json.load(open("doctor.json"))["findings"]; assert any(x["id"] == "folia-unsupported" and x["culprit"] == "BrokenDemo" for x in f), f'
+
+  proxy:
+    name: Velocity modern forwarding end to end
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: bash tests/proxy/proxy_test.sh "$RUNNER_TEMP/network"
+      - name: Logs
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/network/proxy/console.out" || true
+          tail -n 60 "$RUNNER_TEMP/network/lobby/console.out" || true
+          python skills/crash-log-doctor/scripts/log_doctor.py "$RUNNER_TEMP/network/proxy/console.out" || true
+
+  luckperms:
+    name: LuckPerms starter ranks on a real server
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download Paper and LuckPerms
+        run: |
+          python skills/paper-server-setup/scripts/download_server.py --dest srv
+          url=$(curl -fsSL https://metadata.luckperms.net/data/downloads | python -c 'import json,sys; print(json.load(sys.stdin)["downloads"]["bukkit"])')
+          echo "LuckPerms: $url"
+          curl -fsSL -o LuckPerms-Bukkit.jar "$url"
+          echo "eula=true" > srv/eula.txt   # test server only
+      - run: bash tests/luckperms/lp_test.sh srv LuckPerms-Bukkit.jar
+      - name: Console output
+        if: always()
+        run: cat srv/console.out || true

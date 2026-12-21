@@ -1,0 +1,10 @@
+name: BrokenDemo
+version: 1.0.0
+main: demo.broken.BrokenDemo
+api-version: '1.21'
+description: Fails on purpose to produce real error logs for tests.
+commands:
+  boom:
+    description: Throws a NullPointerException.
+  freeze:
+    description: Blocks the main thread for N seconds.

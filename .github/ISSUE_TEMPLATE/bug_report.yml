@@ -1,0 +1,40 @@
+name: Bug report
+description: A skill gave wrong advice, a script failed, or a test broke
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - paper-server-setup
+        - server-lag-fix
+        - crash-log-doctor
+        - paper-plugin-dev
+        - datapack-dev
+        - velocity-proxy-setup
+        - luckperms-permissions
+        - world-backup-restore
+        - other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Server software and version, Java version, and the agent tool you use
+      placeholder: Paper 26.3 build 277, Java 25, Claude Code
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Script output or log excerpt
+      description: Remove IP addresses, passwords and secrets first.
+      render: text

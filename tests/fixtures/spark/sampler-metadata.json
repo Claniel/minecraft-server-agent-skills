@@ -1,0 +1,170 @@
+{
+  "type": "sampler",
+  "metadata": {
+    "user": {
+      "type": 0,
+      "name": "Console"
+    },
+    "startTime": 1766340000000,
+    "interval": 4000,
+    "platform": {
+      "type": 0,
+      "name": "Paper",
+      "version": "26.3-277-1f0289c (MC: 26.3)",
+      "minecraftVersion": "26.3",
+      "sparkVersion": "1.10.170"
+    },
+    "platformStatistics": {
+      "memory": {
+        "heap": {
+          "used": 4831838208,
+          "committed": 6442450944,
+          "init": 6442450944,
+          "max": 6442450944
+        }
+      },
+      "gc": {
+        "G1 Young Generation": {
+          "total": 412,
+          "avgTime": 18.2,
+          "avgFrequency": 21000
+        },
+        "G1 Old Generation": {
+          "total": 2,
+          "avgTime": 1430.0,
+          "avgFrequency": 0
+        }
+      },
+      "uptime": 7200000,
+      "tps": {
+        "last1m": 17.4,
+        "last5m": 18.1,
+        "last15m": 19.2
+      },
+      "mspt": {
+        "last1m": {
+          "mean": 57.3,
+          "max": 1840.2,
+          "min": 21.4,
+          "median": 52.0,
+          "percentile95": 96.8
+        },
+        "last5m": {
+          "mean": 48.1,
+          "max": 1840.2,
+          "min": 19.0,
+          "median": 45.5,
+          "percentile95": 81.0
+        }
+      },
+      "playerCount": 38,
+      "world": {
+        "totalEntities": 9240,
+        "entityCounts": {
+          "minecraft:item": 1350,
+          "minecraft:chicken": 2100,
+          "minecraft:cow": 640,
+          "minecraft:zombie": 410,
+          "minecraft:player": 38
+        },
+        "worlds": [
+          {
+            "name": "world",
+            "totalEntities": 8800,
+            "regions": [
+              {
+                "totalEntities": 1600,
+                "chunks": [
+                  {
+                    "x": -12,
+                    "z": 40,
+                    "totalEntities": 612,
+                    "entityCounts": {
+                      "minecraft:chicken": 590,
+                      "minecraft:item": 22
+                    }
+                  },
+                  {
+                    "x": 3,
+                    "z": 5,
+                    "totalEntities": 74,
+                    "entityCounts": {
+                      "minecraft:item": 70,
+                      "minecraft:zombie": 4
+                    }
+                  },
+                  {
+                    "x": 0,
+                    "z": 0,
+                    "totalEntities": 12,
+                    "entityCounts": {
+                      "minecraft:cow": 12
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "world_nether",
+            "totalEntities": 440,
+            "regions": []
+          }
+        ]
+      }
+    },
+    "systemStatistics": {
+      "cpu": {
+        "threads": 8,
+        "processUsage": {
+          "last1m": 0.41,
+          "last15m": 0.38
+        },
+        "systemUsage": {
+          "last1m": 0.47,
+          "last15m": 0.44
+        },
+        "modelName": "Example 8-Core Processor"
+      },
+      "memory": {
+        "physical": {
+          "used": 14495514624,
+          "total": 16777216000
+        },
+        "swap": {
+          "used": 0,
+          "total": 0
+        }
+      },
+      "java": {
+        "vendor": "Eclipse Adoptium",
+        "version": "25.0.5.1",
+        "vendorVersion": "Temurin-25.0.5.1+2",
+        "vmArgs": "-Xms4G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled"
+      },
+      "os": {
+        "arch": "amd64",
+        "name": "Linux",
+        "version": "6.8.0-generic"
+      }
+    },
+    "serverConfigurations": {
+      "server.properties": "{\"view-distance\": 12, \"simulation-distance\": 10, \"online-mode\": true, \"max-players\": 60, \"motd\": \"<redacted>\", \"enable-rcon\": false}",
+      "bukkit.yml": "{\"spawn-limits\": {\"monsters\": 70, \"animals\": 10}, \"ticks-per\": {\"autosave\": 6000}}",
+      "spigot.yml": "{\"settings\": {\"bungeecord\": false}, \"world-settings\": {\"default\": {\"entity-activation-range\": {\"animals\": 32, \"monsters\": 32, \"raiders\": 64, \"misc\": 16, \"water\": 16, \"villagers\": 32, \"flying-monsters\": 32}, \"max-tnt-per-tick\": 100, \"ticks-per\": {\"hopper-transfer\": 8}}}}",
+      "paper/": "{\"global.yml\": {\"proxies\": {\"velocity\": {\"enabled\": false, \"secret\": \"<redacted>\"}}, \"spark\": {\"enabled\": true}}, \"world-defaults.yml\": {\"chunks\": {\"max-auto-save-chunks-per-tick\": 24}, \"entities\": {\"spawning\": {\"per-player-mob-spawns\": true}}, \"misc\": {\"redstone-implementation\": \"VANILLA\"}}, \"world.yml\": {\"collisions\": {\"max-entity-collisions\": 16}}}"
+    },
+    "sources": {
+      "examplefarm": {
+        "name": "ExampleFarm",
+        "version": "2.0.1",
+        "builtIn": false
+      },
+      "spark": {
+        "name": "spark",
+        "version": "1.10.170",
+        "builtIn": true
+      }
+    }
+  }
+}

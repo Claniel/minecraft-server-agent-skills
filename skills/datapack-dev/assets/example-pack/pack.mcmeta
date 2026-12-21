@@ -1,0 +1,16 @@
+{
+  "pack": {
+    "description": "Example data pack: load and tick functions, a predicate, a loot table and an item tag",
+    "min_format": [94, 1],
+    "max_format": 129
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "legacy_1_21",
+        "min_format": [94, 1],
+        "max_format": 120
+      }
+    ]
+  }
+}

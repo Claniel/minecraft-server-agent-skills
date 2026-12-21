@@ -1,0 +1,12 @@
+[18:07:11] [ServerMain/INFO]: Found new data pack file/old-predicates, loading it automatically
+[18:07:12] [ServerMain/ERROR]: Registry loading errors:
+> Errors in registry minecraft:predicate:
+>> Errors in element oldpack:is_day:
+java.lang.IllegalStateException: Failed to parse oldpack:is_day from pack file/old-predicates
+	at net.minecraft.resources.RegistryDataLoader.lambda$loadElementFromResource$0(RegistryDataLoader.java:288)
+Caused by: java.lang.IllegalStateException: No key type in MapLike[{"condition":"minecraft:time_check","value":{"min":0,"max":12000}}]
+	at com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
+
+[18:07:12] [ServerMain/WARN]: Failed to load datapacks, can't proceed with server load. You can either fix your datapacks or reset to vanilla with --safeMode
+java.util.concurrent.ExecutionException: net.minecraft.ReportedException: Registry Loading
+Caused by: java.lang.IllegalStateException: Failed to load registries due to errors

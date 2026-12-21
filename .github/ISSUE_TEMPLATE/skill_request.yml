@@ -1,0 +1,19 @@
+name: Skill idea or improvement
+description: Suggest a new skill, a missing topic, or a better explanation
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do server owners or plugin developers struggle with?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the skill do?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official docs or sources
+      description: Links to PaperMC, Minecraft or plugin documentation that back this up

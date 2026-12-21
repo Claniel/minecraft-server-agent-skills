@@ -1,0 +1,32 @@
+[09:14:02] [ServerMain/INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.9+10-LTS; Eclipse Adoptium Temurin-21.0.9+10) on Linux 6.8.0-generic (amd64)
+[09:14:02] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@4c1d2b7 (2026-12-12T20:11:04Z) for Minecraft 1.21.11
+[09:14:02] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[09:14:03] [ServerMain/INFO]: [PluginInitializerManager] Initialized 3 plugins
+[09:14:03] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (3):
+ - MyShop (3.2.0), LuckPerms (5.5.95), MapCache (0.8.1)
+[09:14:09] [Server thread/INFO]: Starting minecraft server version 1.21.11
+[09:14:09] [Server thread/INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.95
+[09:14:09] [Server thread/INFO]: [MyShop] Loading server plugin MyShop v3.2.0
+[09:14:09] [Server thread/INFO]: [MapCache] Loading server plugin MapCache v0.8.1
+[09:14:12] [Server thread/INFO]: Done (8.114s)! For help, type "help"
+[09:31:40] [Server thread/INFO]: Steve joined the game
+[09:31:40] [Server thread/ERROR]: Could not pass event PlayerJoinEvent to MyShop v3.2.0
+java.lang.NoSuchMethodError: 'org.bukkit.inventory.ItemStack org.bukkit.inventory.ItemFactory.createItemStack(java.lang.String)'
+	at MyShop-3.2.0.jar//com.example.myshop.listeners.JoinListener.onJoin(JoinListener.java:41) ~[?:?]
+	at co.aikar.timings.TimedEventExecutor.execute(TimedEventExecutor.java:80) ~[paper-api-1.21.11-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.RegisteredListener.callEvent(RegisteredListener.java:71) ~[paper-api-1.21.11-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.manager.PaperEventManager.callEvent(PaperEventManager.java:54) ~[paper-1.21.11.jar:1.21.11-133-4c1d2b7]
+	at net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:356) ~[paper-1.21.11.jar:1.21.11-133-4c1d2b7]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
+[09:44:02] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2314ms or 46 ticks behind
+[09:44:31] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 5120ms or 102 ticks behind
+[09:52:13] [Server thread/ERROR]: Encountered an unexpected exception
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3513) ~[?:?]
+	at java.base/java.util.ArrayList.grow(ArrayList.java:237) ~[?:?]
+	at MapCache-0.8.1.jar//com.example.mapcache.RenderCache.store(RenderCache.java:88) ~[?:?]
+	at MapCache-0.8.1.jar//com.example.mapcache.MapCache.lambda$onEnable$0(MapCache.java:52) ~[?:?]
+	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78) ~[paper-1.21.11.jar:1.21.11-133-4c1d2b7]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1764) ~[paper-1.21.11.jar:1.21.11-133-4c1d2b7]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
+[09:52:13] [Server thread/ERROR]: This crash report has been saved to: /srv/minecraft/crash-reports/crash-2026-12-20_09.52.13-server.txt

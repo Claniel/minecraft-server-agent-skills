@@ -1,0 +1,6 @@
+[17:58:21 INFO]: [bootstrap] Loading Paper 26.3-277-ver/26.3@1f0289c (2026-12-12T21:58:22Z) for Minecraft 26.3
+[17:58:21 INFO]: [PluginInitializerManager] Initializing plugins...
+[17:58:21 INFO]: [PluginInitializerManager] Initialized 0 plugins
+[17:58:25 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[17:58:25 WARN]: Failed to load eula.txt
+[17:58:25 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.

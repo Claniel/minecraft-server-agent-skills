@@ -1,0 +1,43 @@
+# systemd unit for a Paper, Purpur or Folia server.
+#
+# Install:
+#   sudo useradd --system --create-home --home-dir /srv/minecraft --shell /usr/sbin/nologin minecraft
+#   sudo cp minecraft.service /etc/systemd/system/minecraft.service   (edit the paths and MEMORY first)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now minecraft
+#   journalctl -u minecraft -f        # follow the console output
+#
+# Stopping: systemd sends SIGTERM. Paper catches it, saves every world and exits
+# with code 143, which is why 143 counts as success below. Give it time on big worlds.
+# For console commands while it runs, enable RCON (bound to localhost) and use an
+# RCON client, for example the one in the world-backup-restore skill.
+
+[Unit]
+Description=Minecraft server (Paper)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=minecraft
+Group=minecraft
+WorkingDirectory=/srv/minecraft
+Environment=MEMORY=6G
+ExecStart=/srv/minecraft/start.sh
+Restart=on-failure
+RestartSec=15
+KillSignal=SIGTERM
+TimeoutStopSec=180
+SuccessExitStatus=0 143
+
+# Hardening: the server only needs to write inside its own folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/minecraft
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

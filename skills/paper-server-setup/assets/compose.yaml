@@ -1,0 +1,34 @@
+# Docker Compose for a Paper server using the official Eclipse Temurin image.
+#
+# Layout:
+#   compose.yaml
+#   server/            <- server.jar, server-meta.json and start.sh from this skill
+#
+# Commands:
+#   docker compose up -d            start in the background
+#   docker compose logs -f          follow the console
+#   docker attach <container>       type console commands (detach with Ctrl+P then Ctrl+Q)
+#   docker compose stop             SIGTERM: Paper saves all worlds, then exits
+#
+# Java 25 is needed for Minecraft 26.x. Use eclipse-temurin:21-jre for 1.20.5 to 1.21.11.
+services:
+  minecraft:
+    image: eclipse-temurin:25-jre
+    working_dir: /data
+    command: ["./start.sh"]
+    user: "1000:1000"            # owner of ./server on the host
+    environment:
+      MEMORY: "6G"               # or leave out: "auto" reads the container memory limit
+    volumes:
+      - ./server:/data
+    ports:
+      - "25565:25565"
+      # RCON (25575) is not published on purpose. Use: docker compose exec minecraft ...
+    stdin_open: true
+    tty: true
+    stop_grace_period: 3m
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8g             # heap + about 1.5 GB for the JVM itself

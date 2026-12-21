@@ -1,0 +1,314 @@
+[17:57:38] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 6.8.0-generic (amd64)
+[17:57:38] [ServerMain/INFO]: [bootstrap] Loading Paper 26.3-277-ver/26.3@1f0289c (2026-12-12T21:58:22Z) for Minecraft 26.3
+[17:57:38] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[17:57:38] [ServerMain/ERROR]: [DirectoryProviderSource] Error loading plugin: Invalid plugin.yml
+org.bukkit.plugin.InvalidDescriptionException: Invalid plugin.yml
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.create(SpigotPluginProviderFactory.java:69) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.create(SpigotPluginProviderFactory.java:25) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.PluginFileType.getConfig(PluginFileType.java:78) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.source.FileProviderSource.registerProviders(FileProviderSource.java:78) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:58) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:17) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.util.EntrypointUtil.registerProvidersFromSource(EntrypointUtil.java:15) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.PluginInitializerManager.load(PluginInitializerManager.java:104) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.Main.main(Main.java:113) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:25) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.Main.main(Main.java:209) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: mapping values are not allowed here
+ in 'reader', line 4, column 11:
+      commands: [this is: not valid
+              ^
+
+	at org.yaml.snakeyaml.scanner.ScannerImpl.fetchValue(ScannerImpl.java:902) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.scanner.ScannerImpl.fetchMoreTokens(ScannerImpl.java:391) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.scanner.ScannerImpl.checkToken(ScannerImpl.java:238) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.parser.ParserImpl$ParseBlockMappingKey.produce(ParserImpl.java:637) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.parser.ParserImpl.peekEvent(ParserImpl.java:161) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:57) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:43) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:136) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:116) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeScalarNode(Composer.java:241) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:205) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.getNode(Composer.java:131) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.getSingleNode(Composer.java:157) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.constructor.BaseConstructor.getSingleData(BaseConstructor.java:178) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.Yaml.loadFromReader(Yaml.java:493) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.Yaml.load(Yaml.java:434) ~[snakeyaml-2.2.jar:?]
+	at org.bukkit.plugin.PluginDescriptionFile.<init>(PluginDescriptionFile.java:336) ~[paper-api-26.3.build.277-stable.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.create(SpigotPluginProviderFactory.java:67) ~[paper-26.3.jar:26.3-277-1f0289c]
+	... 12 more
+[17:57:38] [ServerMain/INFO]: [PluginInitializerManager] Initialized 6 plugins
+[17:57:38] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (6):
+ - BrokenDemo (1.0.0), EnableFail (2.3.1), FromTheFuture (1.0), FutureApi (1.0), NeedsVault (1.4), NoMainClass (0.9)
+[17:57:41] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[17:57:41] [ServerMain/INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[17:57:41] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 676.9ms
+[17:57:43] [Worker-Main-1/INFO]: Loaded 1866 advancements
+[17:57:43] [Server thread/INFO]: Starting minecraft server version 26.3
+[17:57:43] [Server thread/WARN]: ****************************
+[17:57:43] [Server thread/WARN]: YOU ARE RUNNING THIS SERVER AS AN ADMINISTRATIVE OR ROOT USER. THIS IS NOT ADVISED.
+[17:57:43] [Server thread/WARN]: YOU ARE OPENING YOURSELF UP TO POTENTIAL RISKS WHEN DOING THIS.
+[17:57:43] [Server thread/WARN]: FOR MORE INFORMATION, SEE https://madelinemiller.dev/blog/root-minecraft-server/
+[17:57:43] [Server thread/WARN]: ****************************
+[17:57:43] [Server thread/INFO]: Loading properties
+[17:57:43] [Server thread/INFO]: This server is running Paper version 26.3-277-ver/26.3@1f0289c (2026-12-12T21:58:22Z) (Implementing API version 26.3.build.277-stable)
+[17:57:43] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[17:57:43] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[17:57:43] [Server thread/INFO]: Using 4 threads for Netty based IO
+[17:57:43] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[17:57:43] [Paper FMA initialiser/INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+[17:57:44] [Server thread/INFO]: Default game type: SURVIVAL
+[17:57:44] [Server thread/INFO]: Generating keypair
+[17:57:44] [Server thread/INFO]: Starting Minecraft server on *:25565
+[17:57:44] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[17:57:44] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[17:57:44] [Server thread/ERROR]: [ModernPluginLoadingStrategy] Ambiguous plugin name 'NoMainClass' for files 'plugins/NoMainClass-copy-0.9.jar' and 'plugins/NoMainClass-0.9.jar' in 'plugins'
+[17:57:44] [Server thread/ERROR]: [ModernPluginLoadingStrategy] Could not load 'plugins/NeedsVault-1.4.jar' in 'plugins'
+org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins: [Vault]. Please download and install these plugins to run 'NeedsVault'.
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:82) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:38) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:39) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.CraftServer.loadPlugins(CraftServer.java:532) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:297) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[17:57:44] [Server thread/ERROR]: [ModernPluginLoadingStrategy] Could not load plugin 'FutureApi-1.0.jar' in folder 'plugins'
+org.bukkit.plugin.InvalidPluginException: Unsupported API version 99.0
+	at org.bukkit.craftbukkit.util.CraftMagicNumbers.checkSupported(CraftMagicNumbers.java:378) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:121) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:38) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:39) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.CraftServer.loadPlugins(CraftServer.java:532) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:297) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[17:57:44] [Server thread/ERROR]: [ModernPluginLoadingStrategy] Could not load plugin 'NoMainClass-copy-0.9.jar' in folder 'plugins'
+org.bukkit.plugin.InvalidPluginException: Cannot find main class `demo.nomain.DoesNotExist'
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:84) ~[paper-api-26.3.build.277-stable.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:125) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:38) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:39) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.CraftServer.loadPlugins(CraftServer.java:532) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:297) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.ClassNotFoundException: demo.nomain.DoesNotExist
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:208) ~[paper-api-26.3.build.277-stable.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:175) ~[paper-api-26.3.build.277-stable.jar:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.base/java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:82) ~[paper-api-26.3.build.277-stable.jar:?]
+	... 10 more
+[17:57:44] [Server thread/ERROR]: Fatal error trying to convert FromTheFuture v1.0:demo/future/Tiny.class
+java.lang.IllegalArgumentException: Unsupported class file version 99.0
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:206) ~[asm-9.11.1.jar:9.11.1]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.11.1.jar:9.11.1]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.11.1.jar:9.11.1]
+	at org.bukkit.craftbukkit.util.Commodore.convert(Commodore.java:209) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:407) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:240) ~[paper-api-26.3.build.277-stable.jar:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:180) ~[paper-api-26.3.build.277-stable.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:175) ~[paper-api-26.3.build.277-stable.jar:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.base/java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:82) ~[paper-api-26.3.build.277-stable.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:125) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:38) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:39) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.CraftServer.loadPlugins(CraftServer.java:532) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:297) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[17:57:44] [Server thread/ERROR]: [ModernPluginLoadingStrategy] Could not load plugin 'FromTheFuture-1.0.jar' in folder 'plugins'
+org.bukkit.plugin.InvalidPluginException: java.lang.UnsupportedClassVersionError: demo/future/Tiny has been compiled by a more recent version of the Java Runtime (class file version 99.0), this version of the Java Runtime only recognizes class file versions up to 69.0
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:129) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:38) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:39) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.CraftServer.loadPlugins(CraftServer.java:532) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:297) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.UnsupportedClassVersionError: demo/future/Tiny has been compiled by a more recent version of the Java Runtime (class file version 99.0), this version of the Java Runtime only recognizes class file versions up to 69.0
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method) ~[?:?]
+	at java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:962) ~[?:?]
+	at java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:263) ~[paper-api-26.3.build.277-stable.jar:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:180) ~[paper-api-26.3.build.277-stable.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:175) ~[paper-api-26.3.build.277-stable.jar:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.base/java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:82) ~[paper-api-26.3.build.277-stable.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:125) ~[paper-26.3.jar:26.3-277-1f0289c]
+	... 9 more
+[17:57:44] [Server thread/INFO]: [BrokenDemo] Loading server plugin BrokenDemo v1.0.0
+[17:57:44] [Server thread/INFO]: [EnableFail] Loading server plugin EnableFail v2.3.1
+[17:57:44] [Server thread/INFO]: Preparing level "world"
+[17:57:44] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[17:57:44] [Server thread/INFO]: Prepared spawn area in 1 ms
+[17:57:44] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[17:57:44] [Server thread/INFO]: Prepared spawn area in 0 ms
+[17:57:44] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[17:57:44] [Server thread/INFO]: Prepared spawn area in 0 ms
+[17:57:44] [Server thread/INFO]: Done preparing level "world" (0.277s)
+[17:57:44] [Server thread/INFO]: [BrokenDemo] Enabling BrokenDemo v1.0.0
+[17:57:44] [Server thread/INFO]: [EnableFail] Enabling EnableFail v2.3.1
+[17:57:44] [Server thread/ERROR]: Error occurred while enabling EnableFail v2.3.1 (Is it up to date?)
+java.lang.IllegalArgumentException: database.host is not set in config.yml
+	at EnableFail.jar//demo.enablefail.EnableFail.onEnable(EnableFail.java:11) ~[?:?]
+	at org.bukkit.plugin.java.JavaPlugin.setEnabled(JavaPlugin.java:280) ~[paper-api-26.3.build.277-stable.jar:?]
+	at io.papermc.paper.plugin.manager.PaperPluginInstanceManager.enablePlugin(PaperPluginInstanceManager.java:201) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.enablePlugin(PaperPluginManagerImpl.java:109) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.plugin.SimplePluginManager.enablePlugin(SimplePluginManager.java:519) ~[paper-api-26.3.build.277-stable.jar:?]
+	at org.bukkit.craftbukkit.CraftServer.enablePlugin(CraftServer.java:616) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.CraftServer.enablePlugins(CraftServer.java:573) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.initPostWorld(MinecraftServer.java:643) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:343) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[17:57:44] [Server thread/INFO]: [EnableFail] Disabling EnableFail v2.3.1
+[17:57:44] [Server thread/INFO]: [spark] Starting background profiler...
+[17:57:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:57:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:57:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:57:44] [Server thread/INFO]: Running delayed init tasks
+[17:57:44] [Server thread/INFO]: Done (6.841s)! For help, type "help"
+[17:57:45] [Server thread/INFO]: ℹ Server Plugins (6):
+[17:57:45] [Server thread/INFO]: Bukkit Plugins:
+[17:57:45] [Server thread/INFO]:  - BrokenDemo, EnableFail, FromTheFuture, FutureApi, NeedsVault, NoMainClass
+[17:57:46] [Server thread/ERROR]: Command exception: /boom
+org.bukkit.command.CommandException: Unhandled exception executing command 'boom' in plugin BrokenDemo v1.0.0
+	at org.bukkit.command.PluginCommand.execute(PluginCommand.java:53) ~[paper-api-26.3.build.277-stable.jar:?]
+	at io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run(BukkitCommandNode.java:83) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.11.jar:?]
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:30) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:104) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.Commands.executeCommandInContext(Commands.java:480) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.Commands.performCommand(Commands.java:388) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.Commands.performCommand(Commands.java:376) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:367) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.handleConsoleInputs(DedicatedServer.java:574) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.tickConnection(DedicatedServer.java:530) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1823) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1606) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:404) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1664) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1334) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "this.missing" is null
+	at BrokenDemo.jar//demo.broken.BrokenDemo.onCommand(BrokenDemo.java:22) ~[?:?]
+	at org.bukkit.command.PluginCommand.execute(PluginCommand.java:51) ~[paper-api-26.3.build.277-stable.jar:?]
+	... 20 more
+[17:57:46] [Server thread/INFO]: System chat: An unexpected error occurred while trying to execute that command
+[17:57:46] [Server thread/WARN]: [BrokenDemo] Task #2 for BrokenDemo v1.0.0 generated an exception
+java.lang.IllegalStateException: scheduled task failed on purpose
+	at BrokenDemo.jar//demo.broken.BrokenDemo.lambda$onEnable$0(BrokenDemo.java:14) ~[?:?]
+	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at org.bukkit.craftbukkit.scheduler.CraftScheduler.mainThreadHeartbeat(CraftScheduler.java:474) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1753) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1606) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:404) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1664) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1334) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[17:57:57] [Paper Watchdog Thread/ERROR]: --- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH  - 26.3-277-1f0289c (MC: 26.3) ---
+[17:57:57] [Paper Watchdog Thread/ERROR]: The server has not responded for 10 seconds! Creating thread dump
+[17:57:57] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:57:57] [Paper Watchdog Thread/ERROR]: Server thread dump (Look for plugins here before reporting to Paper!):
+[17:57:57] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:57:57] [Paper Watchdog Thread/ERROR]: Current Thread: Server thread
+[17:57:57] [Paper Watchdog Thread/ERROR]: 	PID: 44 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:57:57] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.5.1/java.lang.Thread.sleepNanos0(Native Method)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.5.1/java.lang.Thread.sleepNanos(Thread.java:509)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.5.1/java.lang.Thread.sleep(Thread.java:540)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		BrokenDemo.jar//demo.broken.BrokenDemo.onCommand(BrokenDemo.java:26)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		org.bukkit.command.PluginCommand.execute(PluginCommand.java:51)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.command.brigadier.bukkit.BukkitCommandNode$BukkitBrigCommand.run(BukkitCommandNode.java:83)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:30)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.execution.UnboundEntryAction$$Lambda/0x000000004f3fa468.execute(Unknown Source)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:104)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.Commands.executeCommandInContext(Commands.java:480)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.Commands.performCommand(Commands.java:388)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.Commands.performCommand(Commands.java:376)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:367)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.handleConsoleInputs(DedicatedServer.java:574)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.tickConnection(DedicatedServer.java:530)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1823)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1606)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:404)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1664)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1334)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda/0x000000004f0e4800.run(Unknown Source)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.5.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:57:57] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.5.1/java.lang.Thread.run(Thread.java:1474)
+[17:57:57] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:57:57] [Paper Watchdog Thread/ERROR]: --- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH ---
+[17:57:57] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:57:58] [spark-monitoring-1-thread-2/WARN]: [spark] Timed out waiting for world statistics
+[17:58:00] [Server thread/INFO]: unfrozen
+[17:58:00] [Server thread/INFO]: System chat: Stopping the server
+[17:58:00] [Server thread/INFO]: Stopping server
+[17:58:00] [Server thread/INFO]: [BrokenDemo] Disabling BrokenDemo v1.0.0
+[17:58:00] [Server thread/INFO]: Saving players
+[17:58:00] [Server thread/INFO]: Saving worlds
+[17:58:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.00s
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+[17:58:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+[17:58:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+[17:58:00] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+[17:58:00] [Server thread/INFO]: Waiting for all RegionFile I/O tasks to complete...
+[17:58:00] [Server thread/INFO]: All RegionFile I/O tasks to complete
+[17:58:00] [Server thread/INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[17:58:00] [Server thread/INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

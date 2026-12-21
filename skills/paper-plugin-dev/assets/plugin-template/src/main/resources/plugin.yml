@@ -1,0 +1,18 @@
+name: ExamplePlugin
+version: '${version}'
+main: com.example.exampleplugin.ExamplePlugin
+description: '${description}'
+api-version: '${apiVersion}'
+# Only claim Folia support if every task uses the region aware schedulers (see SKILL.md).
+folia-supported: true
+# Commands are registered with Brigadier in code, so there is no "commands:" section.
+permissions:
+  example.hello:
+    description: Use /example hello
+    default: true
+  example.hello.others:
+    description: Greet other players with /example hello <player>
+    default: op
+  example.reload:
+    description: Reload the config with /example reload
+    default: op

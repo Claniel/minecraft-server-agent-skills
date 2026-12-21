@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft Server Agent Skills for Claude Code, Codex, Cursor and Gemini CLI</title>
+<meta name="description" content="Eight tested Agent Skills (SKILL.md) that teach Claude Code, Codex, Cursor and Gemini CLI to set up Paper servers, fix lag, read crash logs, build Paper plugins and data packs, run Velocity, LuckPerms and backups.">
+<link rel="canonical" href="https://claniel.github.io/minecraft-server-agent-skills/">
+<meta name="theme-color" content="#0f1512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minecraft Server Agent Skills">
+<meta property="og:description" content="Tested Agent Skills for Minecraft server owners and plugin developers: Paper setup, lag fixes, crash logs, Paper plugins, data packs, Velocity, LuckPerms and backups.">
+<meta property="og:url" content="https://claniel.github.io/minecraft-server-agent-skills/">
+<meta property="og:image" content="https://claniel.github.io/minecraft-server-agent-skills/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minecraft Server Agent Skills">
+<meta name="twitter:description" content="Tested SKILL.md skills for Claude Code, Codex, Cursor and Gemini CLI: Paper, Folia, Velocity, LuckPerms, spark, data packs and backups.">
+<meta name="twitter:image" content="https://claniel.github.io/minecraft-server-agent-skills/social-preview.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Minecraft Server Agent Skills",
+      "description": "Agent Skills (SKILL.md) for Minecraft Java server owners and plugin developers: Paper and Purpur setup, lag fixes with spark, crash log analysis, Paper plugin development, data packs, Velocity, LuckPerms and backups. Works with Claude Code, OpenAI Codex, Cursor and Gemini CLI.",
+      "url": "https://claniel.github.io/minecraft-server-agent-skills/",
+      "codeRepository": "https://github.com/Claniel/minecraft-server-agent-skills",
+      "programmingLanguage": ["Python", "Java", "Shell"],
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "author": {"@type": "Person", "name": "Claniel", "url": "https://github.com/Claniel"},
+      "keywords": "Minecraft server, Paper, Purpur, Folia, Velocity, LuckPerms, spark, data pack, Paper plugin, Agent Skills, Claude Code, Codex, Cursor, Gemini CLI"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I fix Minecraft server lag?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Measure first with /spark tps and a 5 minute /spark profiler during the lag. Most lag comes from too many entities, a high simulation-distance, or one plugin doing heavy work on the main thread. Lower simulation-distance to around 6, find the entity heavy chunks, and check the plugins at the top of the spark report."}},
+        {"@type": "Question", "name": "Why does my Minecraft server crash on startup?",
+         "acceptedAnswer": {"@type": "Answer", "text": "The usual reasons are an EULA that is not accepted, a Java version that is too old (Minecraft 26.x needs Java 25, 1.21.x needs Java 21), a port already in use, a plugin made for another version, or a broken data pack. Read logs/latest.log from the first ERROR line."}},
+        {"@type": "Question", "name": "How do I make a Paper plugin?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Copy the Gradle Kotlin DSL plugin template from the paper-plugin-dev skill, run ./gradlew build, and put the jar from build/libs into the server's plugins folder. ./gradlew runServer starts a test server with the plugin."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #0f1512; --panel: #161e1a; --panel2: #1c2621; --line: #2a3832;
+  --text: #e6ede9; --muted: #a3b2aa; --grass: #6cc24a; --grass-dark: #3f8f2b;
+  --dirt: #b07a4f; --gold: #f2c14e; --red: #ff7b72; --blue: #8cc8ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 700; color: var(--text); text-decoration: none; }
+.brand img { width: 28px; height: 28px; image-rendering: pixelated; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+nav a:hover { color: var(--text); }
+.hero { padding: 64px 22px 40px; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -0.02em; }
+.hero h1 span { color: var(--grass); }
+.hero p.lead { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+.tools li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.btn.primary { background: var(--grass-dark); color: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); }
+.btn.primary:hover { background: #4aa333; }
+.btn.ghost { border: 1px solid var(--line); color: var(--text); }
+.btn.ghost:hover { background: var(--panel); }
+section { padding: 44px 0; }
+h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
+p.sub { color: var(--muted); margin: 0 0 26px; }
+.install { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { margin: 0 0 10px; font-size: 18px; }
+.card p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+pre { margin: 0; background: #0a0f0c; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font: 14px/1.5 var(--mono); color: #d7f5c9; }
+code { font-family: var(--mono); font-size: .9em; }
+.codebox { position: relative; }
+.codebox pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 64px; }
+.copy { position: absolute; top: 8px; right: 8px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 6px; font-size: 12px; padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.skills { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+.skill { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 18px; }
+.skill::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; border-radius: 12px 12px 0 0;
+  background: linear-gradient(90deg, var(--grass) 0 50%, var(--grass-dark) 50% 100%); background-size: 12px 6px; }
+.skill h3 { margin: 6px 0 6px; font: 600 17px/1.3 var(--mono); color: var(--grass); }
+.skill p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.skill .ask { font-size: 14px; color: var(--text); background: var(--panel2); border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 0 6px 6px 0; }
+.skill .ask::before { content: "Try: "; color: var(--gold); font-weight: 600; }
+.demo img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #0d1117; }
+.demo figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.tested { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.tested li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 15px; color: var(--muted); }
+.tested li b { color: var(--text); display: block; margin-bottom: 2px; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0 18px; margin-bottom: 10px; }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+details p { color: var(--muted); margin: 0 0 16px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { nav { display: none; } .hero { padding-top: 40px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">minecraft-server-agent-skills</a>
+    <nav aria-label="Sections">
+      <a href="#install">Install</a><a href="#skills">Skills</a><a href="#tested">Tested</a><a href="#faq">FAQ</a>
+      <a href="https://github.com/Claniel/minecraft-server-agent-skills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Minecraft server <span>Agent Skills</span> for Claude Code, Codex, Cursor and Gemini CLI</h1>
+  <p class="lead">Eight tested skills that teach your AI agent to set up Paper servers, fix lag, read crash logs, write Paper plugins and data packs, and run Velocity, LuckPerms and backups. Checked on real Minecraft 26.x and 1.21.x servers.</p>
+  <ul class="tools" aria-label="Works with">
+    <li>Claude Code</li><li>OpenAI Codex</li><li>Cursor</li><li>Gemini CLI</li><li>Antigravity CLI</li><li>any SKILL.md tool</li>
+  </ul>
+  <div class="cta">
+    <a class="btn primary" href="#install">Install in one command</a>
+    <a class="btn ghost" href="https://github.com/Claniel/minecraft-server-agent-skills">View on GitHub</a>
+  </div>
+</div>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="sub">Every skill is a plain folder with a <code>SKILL.md</code> in the open Agent Skills format.</p>
+    <div class="install">
+      <div class="card">
+        <h3>Claude Code</h3>
+        <div class="codebox"><button class="copy" type="button" aria-label="Copy command">Copy</button><pre>/plugin marketplace add Claniel/minecraft-server-agent-skills
+/plugin install minecraft-server@minecraft-server-agent-skills</pre></div>
+        <p>Then ask normally, or call a skill like <code>/minecraft-server:server-lag-fix</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Codex, Cursor, Gemini CLI and more</h3>
+        <div class="codebox"><button class="copy" type="button" aria-label="Copy command">Copy</button><pre>npx skills add Claniel/minecraft-server-agent-skills</pre></div>
+        <p>Pick agents with <code>-a codex</code>, <code>-a cursor</code>, <code>-a gemini-cli</code>, and add <code>-g</code> to install for all projects.</p>
+      </div>
+      <div class="card">
+        <h3>Gemini CLI</h3>
+        <div class="codebox"><button class="copy" type="button" aria-label="Copy command">Copy</button><pre>gemini skills install https://github.com/Claniel/minecraft-server-agent-skills.git --path skills</pre></div>
+        <p>Or copy folders from <code>skills/</code> into <code>.agents/skills/</code> for any tool that reads them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>The skills</h2>
+    <p class="sub">Each one comes with its own scripts and references. Install all eight or only the ones you need.</p>
+    <div class="skills">
+      <article class="skill">
+        <h3>paper-server-setup</h3>
+        <p>Download Paper, Purpur, Folia or Velocity from the official API with checksum check, the right Java, a start script with the PaperMC JVM flags, memory sizing, systemd, Docker and firewall.</p>
+        <div class="ask">Set up a Paper server on my 8 GB VPS</div>
+      </article>
+      <article class="skill">
+        <h3>server-lag-fix</h3>
+        <p>Read spark reports, find entity heavy chunks, and flag risky values in server.properties, bukkit.yml, spigot.yml and the Paper configs.</p>
+        <div class="ask">My TPS drops to 15 in the evening, here is my spark link</div>
+      </article>
+      <article class="skill">
+        <h3>crash-log-doctor</h3>
+        <p>Read latest.log, crash reports and hs_err files, name the plugin or mod at fault, and give the fix. Paper, Folia, Velocity, Fabric, NeoForge.</p>
+        <div class="ask">My server will not start, here is the log</div>
+      </article>
+      <article class="skill">
+        <h3>paper-plugin-dev</h3>
+        <p>A Gradle Kotlin DSL plugin template for Paper 26.x and 1.21.x with Brigadier commands, events, config, permissions and Folia schedulers.</p>
+        <div class="ask">Make a Paper plugin with a /heal command for moderators</div>
+      </article>
+      <article class="skill">
+        <h3>datapack-dev</h3>
+        <p>pack.mcmeta formats from 1.21 to 26.4, functions, predicates, loot tables, tags, the 26.3 syntax change, a linter and a vanilla data extractor.</p>
+        <div class="ask">Why does my data pack say Unknown function?</div>
+      </article>
+      <article class="skill">
+        <h3>velocity-proxy-setup</h3>
+        <p>Velocity with modern forwarding, the matching Paper settings, a config checker, and BungeeCord or Waterfall migration.</p>
+        <div class="ask">Connect my lobby and survival servers with Velocity</div>
+      </article>
+      <article class="skill">
+        <h3>luckperms-permissions</h3>
+        <p>Groups, tracks, contexts, prefixes, verbose and a tested starter rank setup with EssentialsX style basics.</p>
+        <div class="ask">Give my moderators /kick and /ban but not op</div>
+      </article>
+      <article class="skill">
+        <h3>world-backup-restore</h3>
+        <p>Safe live backups with save-off and save-all flush over RCON, retention, scheduled backups, and full or single region restores.</p>
+        <div class="ask">Back up my world every 6 hours</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <h2 id="demo-h">Which plugin broke my server?</h2>
+    <p class="sub">The crash log doctor on a real Paper 26.3 log with deliberately broken test plugins.</p>
+    <figure style="margin:0">
+      <img src="demo.svg" width="991" height="476" alt="Terminal output: the log doctor lists NeedsVault missing Vault, EnableFail failing in onEnable because database.host is not set, and BrokenDemo freezing the server, each with the culprit and a fix.">
+      <figcaption>Real output of <code>log_doctor.py</code>, shortened.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="tested">
+  <div class="wrap">
+    <h2>Tested on real servers</h2>
+    <p class="sub">Versions, defaults and messages come from the official APIs, docs and real server runs. CI checks them on every change and every week.</p>
+    <ul class="tested">
+      <li><b>Paper 26.3, 1.21.11 and Folia</b>Started headless with the setup script, console commands checked, clean stop.</li>
+      <li><b>Plugin template</b>Built against Paper API 26.3, 1.21.11 and paperweight-userdev, then loaded and run.</li>
+      <li><b>Data pack</b>Loaded on 26.3 and 1.21.11; the loot table must drop exactly 3 bread on both.</li>
+      <li><b>Crash doctor</b>Broken test plugins on a real server; every culprit must be named.</li>
+      <li><b>Velocity</b>A test client joins through modern forwarding; wrong secrets must fail with the documented message.</li>
+      <li><b>LuckPerms and backups</b>Starter ranks with a real player, and a live RCON backup with restore.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details>
+      <summary>How do I fix Minecraft server lag?</summary>
+      <p>Measure first: <code>/spark tps</code> and a <code>/spark profiler</code> for 5 minutes during the lag. Most lag comes from too many entities, a high <code>simulation-distance</code>, or one plugin doing heavy work on the main thread. Lower <code>simulation-distance</code> to around 6, find the entity heavy chunks, and check the plugins at the top of the spark report. The server-lag-fix skill walks through it.</p>
+    </details>
+    <details>
+      <summary>Why does my Minecraft server crash on startup?</summary>
+      <p>Usually an EULA that is not accepted, a Java version that is too old (Minecraft 26.x needs Java 25, 1.21.x needs Java 21), a port that is already in use, a plugin made for another version, or a broken data pack. Read <code>logs/latest.log</code> from the first ERROR line, or let the crash-log-doctor script do it.</p>
+    </details>
+    <details>
+      <summary>How do I make a Paper plugin?</summary>
+      <p>Copy the template from the paper-plugin-dev skill, run <code>./gradlew build</code>, and put the jar from <code>build/libs/</code> into your server's <code>plugins/</code> folder. <code>./gradlew runServer</code> starts a test server with the plugin.</p>
+    </details>
+    <details>
+      <summary>Which Java version does my Minecraft server need?</summary>
+      <p>Java 25 for Minecraft 26.1 and newer, Java 21 for 1.20.5 to 1.21.11, Java 17 for 1.18 to 1.20.4.</p>
+    </details>
+    <details>
+      <summary>Do the scripts need anything installed?</summary>
+      <p>Python 3.9 or newer, no packages. The plugin template needs a JDK; Gradle comes with it.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    MIT licensed. <a href="https://github.com/Claniel/minecraft-server-agent-skills">Source on GitHub</a> ·
+    <a href="https://github.com/Claniel/minecraft-server-agent-skills/issues">Report a problem</a>.
+    Minecraft is a trademark of Mojang Synergies AB. Not affiliated with Mojang, Microsoft or PaperMC.
+  </div>
+</footer>
+<script>
+document.querySelectorAll("button.copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent.trim();
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

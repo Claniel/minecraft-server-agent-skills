@@ -1,0 +1,6 @@
+# MiniMessage format: https://docs.papermc.io/adventure/minimessage/format/
+greeting: "<green>Hello, <player>!</green>"
+join-message: "<gray>Welcome to the server, <yellow><player></yellow>.</gray>"
+# How often (in minutes) to broadcast the tip below. 0 turns it off.
+tip-interval-minutes: 10
+tip: "<aqua>Tip:</aqua> type <white>/example hello</white> to say hi."

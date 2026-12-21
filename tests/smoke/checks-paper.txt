@@ -1,0 +1,12 @@
+version	This server is running Paper version
+plugins	ExamplePlugin
+example hello	Hello, .+!
+ex hello	Hello, .+!
+example reload	ExamplePlugin config reloaded
+datapack list	file/example-pack
+function example:selftest	\[example\] selftest done
+forceload add 0 0	force loaded
+loot spawn 0 200 0 loot example:starter_kit	Dropped 3 \[Bread\]
+spark tps	TPS from last
+mspt	Server tick times
+save-all flush	Saved the game

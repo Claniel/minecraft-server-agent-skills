@@ -1,0 +1,60 @@
+# Starter rank setup for LuckPerms on a Paper survival server.
+# Run each line in the server console (without the leading slash), or send the
+# file over RCON. Lines starting with # are comments. Every command here was run
+# on Paper 26.3 with LuckPerms 5.5.96 in CI.
+#
+# Ranks: default -> member -> helper -> moderator -> admin
+# Change the permission nodes to match the plugins you actually use.
+
+lp creategroup member
+lp creategroup helper
+lp creategroup moderator
+lp creategroup admin
+
+lp group member setweight 10
+lp group helper setweight 20
+lp group moderator setweight 30
+lp group admin setweight 100
+
+lp group member parent add default
+lp group helper parent add member
+lp group moderator parent add helper
+lp group admin parent add moderator
+
+lp group member meta setprefix 10 "<gray>[Member] "
+lp group helper meta setprefix 20 "<aqua>[Helper] "
+lp group moderator meta setprefix 30 "<blue>[Mod] "
+lp group admin meta setprefix 100 "<red>[Admin] "
+
+# Everyone (EssentialsX style basics)
+lp group default permission set essentials.home true
+lp group default permission set essentials.sethome true
+lp group default permission set essentials.spawn true
+lp group default permission set essentials.tpa true
+lp group default permission set essentials.tpaccept true
+lp group default permission set essentials.msg true
+lp group default permission set essentials.balance true
+lp group default permission set essentials.pay true
+
+# Members: a few extra homes and /back
+lp group member permission set essentials.sethome.multiple true
+lp group member permission set essentials.back true
+
+# Helpers: chat moderation
+lp group helper permission set essentials.mute true
+lp group helper permission set essentials.kick true
+
+# Moderators: bans and teleporting, creative only in the creative world
+lp group moderator permission set essentials.ban true
+lp group moderator permission set essentials.tempban true
+lp group moderator permission set essentials.tp true
+lp group moderator permission set minecraft.command.gamemode true world=creative
+
+# Admins: everything (only give this group to people you fully trust)
+lp group admin permission set * true
+
+# Promotion path
+lp createtrack staff
+lp track staff append helper
+lp track staff append moderator
+lp track staff append admin

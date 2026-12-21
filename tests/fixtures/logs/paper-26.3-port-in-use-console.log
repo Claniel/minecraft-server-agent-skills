@@ -1,0 +1,25 @@
+[17:58:40 ERROR]: Encountered an unexpected exception
+java.lang.IllegalStateException: Failed to bind to port
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:292) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: io.netty.channel.unix.Errors$NativeIoException: bind(..) failed with error(-98): Address already in use
+	Suppressed: java.util.concurrent.CompletionException: Rethrowing promise failure cause
+		at io.netty.util.concurrent.DefaultPromise.rethrowIfFailed(DefaultPromise.java:686)
+		at io.netty.util.concurrent.DefaultPromise.syncUninterruptibly(DefaultPromise.java:427)
+		at io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:125)
+		at io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:30)
+		at net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:145)
+		at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:287) ~[paper-26.3.jar:26.3-277-1f0289c]
+		at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1251) ~[paper-26.3.jar:26.3-277-1f0289c]
+		at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-277-1f0289c]
+		at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[17:58:40 ERROR]: This crash report has been saved to: /srv/minecraft/crash-reports/crash-2026-12-21_17.58.40-server.txt
+[17:58:40 INFO]: Stopping server
+[17:58:40 INFO]: Saving players
+[17:58:40 INFO]: Saving worlds
+[17:58:40 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[17:58:40 INFO]: All RegionFile I/O tasks to complete
+[17:58:40 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[17:58:40 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

@@ -1,0 +1,82 @@
+[18:38:09 INFO]: Booting up Velocity 4.4.1...
+[18:38:09 INFO]: Connections will use epoll channels, libdeflate (Linux x86_64) compression, OpenSSL 3.x.x (Linux x86_64) ciphers
+[18:38:09 WARN]: The proxy is running in offline mode! This is a security risk and you will NOT receive any support!
+[18:38:09 INFO]: Loading localizations...
+[18:38:09 INFO]: Loading plugins...
+[18:38:09 INFO]: Loaded 1 plugins
+[18:38:09 INFO]: Listening on /[0:0:0:0:0:0:0:0]:25565
+[18:38:09 INFO]: Done (0.49s)!
+[18:38:09 INFO]: No terminal; using plain console input and output
+[18:38:09 INFO]: [connected player] Alex (/127.0.0.1:41080) has connected
+[18:38:09 INFO]: [server connection] Alex -> lobby has connected
+[18:38:12 INFO]: [connected player] Alex (/127.0.0.1:41080) has disconnected
+[18:38:12 INFO]: [server connection] Alex -> lobby has disconnected
+[18:38:22 INFO]: [connected player] Steve (/127.0.0.1:57810) has connected
+[18:38:22 INFO]: [server connection] Steve -> lobby has connected
+[18:38:22 INFO]: [server connection] Steve -> lobby has disconnected
+[18:38:22 ERROR]: [connected player] Steve (/127.0.0.1:57810): disconnected while connecting to lobby: Unable to verify player details
+[18:38:22 INFO]: [connected player] Steve (/127.0.0.1:57810) has disconnected: Unable to connect to lobby: Unable to verify player details
+[18:38:31 INFO]: [connected player] Herobrine (/127.0.0.1:41388) has connected
+[18:38:31 INFO]: [server connection] Herobrine -> lobby has connected
+[18:38:31 ERROR]: [server connection] Herobrine -> lobby: exception encountered in com.velocitypowered.proxy.connection.backend.LoginSessionHandler@56e761ae
+java.lang.IllegalStateException: Backend server is online-mode!
+	at com.velocitypowered.proxy.connection.backend.LoginSessionHandler.handle(LoginSessionHandler.java:83) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.packet.EncryptionRequestPacket.handle(EncryptionRequestPacket.java:130) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.connection.MinecraftConnection.channelRead(MinecraftConnection.java:174) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.netty.AutoReadHolderHandler.channelRead(AutoReadHolderHandler.java:57) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.netty.MinecraftDecoder.tryDecode(MinecraftDecoder.java:98) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.netty.MinecraftDecoder.channelRead(MinecraftDecoder.java:62) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[proxy.jar:4.4.1]
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355) ~[proxy.jar:4.4.1]
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361) ~[proxy.jar:4.4.1]
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[proxy.jar:4.4.1]
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471) ~[proxy.jar:4.4.1]
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:817) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:544) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491) ~[proxy.jar:4.4.1]
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[proxy.jar:4.4.1]
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[proxy.jar:4.4.1]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[proxy.jar:4.4.1]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[proxy.jar:4.4.1]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[proxy.jar:4.4.1]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[18:38:31 INFO]: [server connection] Herobrine -> lobby has disconnected
+[18:38:31 ERROR]: [connected player] Herobrine (/127.0.0.1:41388): unable to connect to server lobby
+java.lang.IllegalStateException: Backend server is online-mode!
+	at com.velocitypowered.proxy.connection.backend.LoginSessionHandler.handle(LoginSessionHandler.java:83) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.packet.EncryptionRequestPacket.handle(EncryptionRequestPacket.java:130) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.connection.MinecraftConnection.channelRead(MinecraftConnection.java:174) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.netty.AutoReadHolderHandler.channelRead(AutoReadHolderHandler.java:57) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.netty.MinecraftDecoder.tryDecode(MinecraftDecoder.java:98) ~[proxy.jar:4.4.1]
+	at com.velocitypowered.proxy.protocol.netty.MinecraftDecoder.channelRead(MinecraftDecoder.java:62) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[proxy.jar:4.4.1]
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355) ~[proxy.jar:4.4.1]
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361) ~[proxy.jar:4.4.1]
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325) ~[proxy.jar:4.4.1]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357) ~[proxy.jar:4.4.1]
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471) ~[proxy.jar:4.4.1]
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:817) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:544) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548) ~[proxy.jar:4.4.1]
+	at io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491) ~[proxy.jar:4.4.1]
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[proxy.jar:4.4.1]
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[proxy.jar:4.4.1]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[proxy.jar:4.4.1]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[proxy.jar:4.4.1]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[proxy.jar:4.4.1]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[18:38:31 INFO]: [connected player] Herobrine (/127.0.0.1:41388) has disconnected: Unable to connect you to lobby. Please try again later.
+[18:38:31 INFO]: Shutting down the proxy...
+[18:38:31 INFO]: Closing endpoint /0.0.0.0:25565
